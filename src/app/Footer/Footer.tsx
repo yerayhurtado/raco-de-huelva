@@ -4,6 +4,7 @@ import Reveal from "../components/Reveal";
 const navegacion = [
   { label: "Galería de platos", href: "#galeria" },
   { label: "Carta completa", href: "#carta" },
+  { label: "La casa", href: "#la-casa" },
   { label: "Opiniones", href: "#opiniones" },
   { label: "Contacto y reservas", href: "#contacto" },
 ];

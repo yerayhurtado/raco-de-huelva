@@ -1,21 +1,23 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Reveal from "../components/Reveal";
+import bodega from "../../../public/casa/bodega.jpg";
 
-type MenuCategory = "Para compartir" | "Entrantes especiales" | "Carnes" | "Pescados" | "Arroces" | "Bollería" | "Postres" | "Vinos";
+type MenuCategory = "Para compartir" | "Primeros platos" | "Carnes" | "Pescados" | "Arroces" | "Bollería" | "Postres" | "Vinos";
 
 const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; precio: string }[]> = {
   "Para compartir": [
     {
-      nombre: "Croquetas de Cochinillo con Manzana",
-      descripcion: "Croquetas cremosas de cochinillo con toque de manzana",
+      nombre: "Croquetas de Torrezno",
+      descripcion: "Croquetas cremosas de torrezno crujiente, de elaboración casera",
       precio: "14,95 €"
     },
     {
       nombre: "Croquetas de Secreto Ibérico con Miel",
       descripcion: "Croquetas de secreto ibérico con un toque dulce de miel",
-      precio: "12,95 €"
+      precio: "14,95 €"
     },
     {
       nombre: "Revuelto de Langostinos y Trufa",
@@ -24,7 +26,7 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
     },
     {
       nombre: "Papas de Sanlúcar",
-      descripcion: "Tradicionales papas de Sanlúcar",
+      descripcion: "Patata panadera con un toque de alioli y salteado de langostinos al ajillo con pimentón de la Vera dulce",
       precio: "18,95 €"
     },
     {
@@ -33,9 +35,9 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
       precio: "14,95 €"
     },
     {
-      nombre: "Cochifrito con Manzana",
-      descripcion: "Trozos de cochinillo fritos acompañados de manzana",
-      precio: "15,95 €"
+      nombre: "Langostinos al Ajillo",
+      descripcion: "Langostinos salteados en aceite de oliva con ajo y guindilla",
+      precio: "16,95 €"
     },
     {
       nombre: "Tortitas de Camarón Caseras",
@@ -43,13 +45,13 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
       precio: "14,95 €"
     },
     {
-      nombre: "Anchoa del Cantábrico 000",
-      descripcion: "Anchoa de máxima calidad del Cantábrico",
-      precio: "3,95 €/filete"
+      nombre: "Trinxat de Gamba de Cristal",
+      descripcion: "Trinxat de patata y col coronado con gamba de cristal crujiente",
+      precio: "19,95 €"
     },
     {
-      nombre: "Mejillones en Salsa Picante",
-      descripcion: "Mejillones frescos cocinados en salsa picante",
+      nombre: "Mejillones Gallegos al Vapor",
+      descripcion: "Mejillones gallegos frescos cocinados al vapor",
       precio: "12,95 €"
     },
     {
@@ -63,9 +65,9 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
       precio: "19,95 €"
     },
     {
-      nombre: "Olla de Caracoles Ibéricos",
-      descripcion: "Caracoles ibéricos guisados al estilo tradicional",
-      precio: "19,95 €"
+      nombre: "Boquerones a la Andaluza D.O. Huelva",
+      descripcion: "Boquerones de Huelva fritos a la andaluza",
+      precio: "14,95 €"
     },
     {
       nombre: "Zamburiñas a la Brasa",
@@ -74,11 +76,11 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
     },
     {
       nombre: "Vieira Fresca con Berenjena Ahumada",
-      descripcion: "Vieira fresca acompañada de berenjena ahumada",
+      descripcion: "Vieira fresca acompañada de berenjena ahumada. Mínimo dos unidades",
       precio: "6,95 €"
     },
   ],
-  "Entrantes especiales": [
+  "Primeros platos": [
     {
       nombre: "Tartar de Salmón",
       descripcion: "Helado de aguacate, tartar de salmón y aires de limón",
@@ -89,11 +91,16 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
       descripcion: "Flor de alcachofa confitada acabada en brasa con foie y langostinos",
       precio: "14,95 €"
     },
+    {
+      nombre: "Tartar de Vieras",
+      descripcion: "Ajoblanco de pistacho y tierra de pistacho",
+      precio: "18,95 €"
+    },
   ],
   "Carnes": [
     {
-      nombre: "Brownie",
-      descripcion: "Base de bizcocho al vino con carne de buey y salsa oporto B/T",
+      nombre: "Brownie de Buey",
+      descripcion: "Base de bizcocho al vino con carne de buey y salsa oporto",
       precio: "16,95 €"
     },
     {
@@ -107,58 +114,63 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
       precio: "18,95 €"
     },
     {
+      nombre: "El Donut con Falso Capuccino",
+      descripcion: "Relleno de carne de toro estofada al vino y cacao",
+      precio: "18,95 €"
+    },
+    {
       nombre: "Zarpa de Oso",
-      descripcion: "Costillar de ternera con emulsión de patata y ahumado con encina B/T",
-      precio: "26,95 €"
+      descripcion: "Costillar de ternera con emulsión de patata y ahumado con encina. Cocinada a baja temperatura 24 horas",
+      precio: "27,95 €"
     },
     {
       nombre: "Panceta Ibérica",
-      descripcion: "Dados de panceta ibérica con compota de manzana, cebolla encurtida y ahumado con encina B/T",
-      precio: "16,95 €"
+      descripcion: "Dados de panceta ibérica con compota de manzana, cebolla encurtida y ahumado con encina. Cocinada a baja temperatura 24 horas",
+      precio: "18,95 €"
     },
   ],
   "Pescados": [
     {
       nombre: "Bacalao a la Miel",
       descripcion: "Dados de bacalao en tempura de miel",
-      precio: "18,95 €"
+      precio: "21,95 €"
     },
     {
       nombre: "La Perla",
       descripcion: "Delicadas cocochas de bacalao emulsionadas en nuestra salsa pilpil tradicional, con ajo y guindilla",
-      precio: "22,95 €"
+      precio: "23,95 €"
     },
     {
       nombre: "El Pulpo",
-      descripcion: "Pata de pulpo a la brasa con emulsión de patata y ahumada con encina",
+      descripcion: "Pulpo crujiente con emulsión de patata y ahumada con encina",
       precio: "24,95 €"
     },
     {
       nombre: "Mar y Montaña",
-      descripcion: "Albóndigas de choco con gamba roja y crema de jamón de bellota",
-      precio: "17,95 €"
+      descripcion: "Albóndigas de choco con gamba roja y jamón de bellota",
+      precio: "18,95 €"
     },
     {
       nombre: "Lubina de Isla Canela",
-      descripcion: "Lubina al horno con ajos confitados cama de salteado de verduras del campo",
-      precio: "17,95 €"
+      descripcion: "Lubina al horno con cama de salteado de verduras del campo",
+      precio: "18,95 €"
     },
     {
       nombre: "El Bronceado",
       descripcion: "Salmón al horno con costra de azúcar moreno, verduritas y polvo de pistacho",
-      precio: "19,95 €"
+      precio: "20,95 €"
     },
     {
       nombre: "Mariscada El Racó",
       descripcion: "Solo disponible fin de semana - Para dos comensales",
-      precio: "119,95 €"
+      precio: "129,95 €"
     },
   ],
   "Arroces": [
     {
       nombre: "Arroz Caldoso de Bogavante",
       descripcion: "Mínimo dos personas",
-      precio: "26,95 €"
+      precio: "27,95 €"
     },
     
   ],
@@ -183,7 +195,7 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
     {
       nombre: "Torrija de Coco con Helado de Leche Merengada",
       descripcion: "Torrija de coco caramelizada acompañada de helado artesanal de leche merengada",
-      precio: "6,50 €"
+      precio: "7,50 €"
     },
     {
       nombre: "Planchadito de Crema",
@@ -198,7 +210,7 @@ const menuItems: Record<MenuCategory, { nombre: string; descripcion: string; pre
     {
       nombre: "Cheesecake Casera Sabores",
       descripcion: "Tarta de queso casera con variedad de sabores",
-      precio: "6,95 €"
+      precio: "7,50 €"
     },
   ],
   "Vinos": [
@@ -357,6 +369,29 @@ export default function Carta() {
           aria-labelledby={`tab-${slug(activeCategory)}`}
           className="mt-16 gap-x-19 md:columns-2"
         >
+          {/* En vinos, una foto real de la bodega abre la lista: el Teófilo
+              Reyes que se ve en el enfriador es el de la carta. */}
+          {activeCategory === "Vinos" && (
+            <figure
+              key={`${pass}-bodega`}
+              className="dish-in mb-8 break-inside-avoid"
+              style={{ "--dish-delay": "0ms" } as React.CSSProperties}
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-marino">
+                <Image
+                  src={bodega}
+                  alt="Botellas de vino abiertas en el enfriador de la sala, entre ellas un Teófilo Reyes"
+                  fill
+                  placeholder="blur"
+                  className="object-cover object-[50%_32%]"
+                  sizes="(max-width: 768px) 100vw, 34rem"
+                />
+              </div>
+              <figcaption className="mt-4 text-micro font-semibold tracking-[0.26em] text-arena uppercase">
+                Abiertos y a temperatura de servicio
+              </figcaption>
+            </figure>
+          )}
           {menuItems[activeCategory].map((item, index) => (
             <article
               // La clave incluye la pasada para que el cambio de pestaña

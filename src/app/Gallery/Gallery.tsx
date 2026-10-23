@@ -1,11 +1,12 @@
 import Image, { type StaticImageData } from "next/image";
 import Reveal from "../components/Reveal";
+import VideoBucle from "../components/VideoBucle";
 import plato1 from "../../../public/Plato1IA.jpeg";
-import plato2 from "../../../public/Plato2IA.jpeg";
-import plato3 from "../../../public/Plato3IA.jpeg";
-import plato4 from "../../../public/Plato4IA2.jpeg";
-import plato6 from "../../../public/Plato6IA.jpeg";
-import plato17 from "../../../public/Plato17IA.jpeg";
+import langostinosPapas from "../../../public/platos/langostinos-papas.jpg";
+import carneSalsa from "../../../public/platos/carne-salsa.jpg";
+import bacalao from "../../../public/video/bacalao.jpg";
+import cheesecake from "../../../public/Plato17IA.jpeg";
+import tiramisu from "../../../public/platos/tiramisu.jpg";
 
 type Plato = {
   id: number;
@@ -15,14 +16,13 @@ type Plato = {
   imagenAlt: string;
   categoria: string;
   /**
-   * Corrección de color medida foto a foto sobre las fotos nuevas. Ya
-   * vienen bien iluminadas: la dispersión de luz baja de 74 puntos a 35,
-   * así que el ajuste es mucho más suave que antes. Lo que sigue bailando
-   * es la saturación (el salmón está en 0,255 por la madera del fondo,
-   * el resto entre 0,107 y 0,146). Se corrige hacia luz 196 y saturación
-   * 0,14, amortiguado al 55%.
+   * Corrección de color de las fotos retocadas con IA, medida foto a foto
+   * hacia luz 196 y saturación 0,14. Las fotos de la sesión de la
+   * fotógrafa ya vienen con el color bien y no llevan ajuste.
    */
-  ajuste: string;
+  ajuste?: string;
+  /** Clip mudo que sustituye a la foto mientras la tarjeta está en pantalla. */
+  video?: { src: string; label: string };
   desplace: string;
 };
 
@@ -41,59 +41,59 @@ const platos: Plato[] = [
   },
   {
     id: 2,
-    nombre: "Langostinos de Sanlúcar",
+    nombre: "Papas de Sanlúcar",
     descripcion:
-      "Langostinos frescos de Sanlúcar marinados con jengibre, comino y tajín, con crujiente de arroz y toques de berenjena ahumada.",
-    imagen: plato2,
+      "Patata panadera con un toque de alioli y salteado de langostinos al ajillo con pimentón de la Vera dulce.",
+    imagen: langostinosPapas,
     imagenAlt:
-      "Langostinos de Sanlúcar con crujiente de arroz y puntos de berenjena ahumada",
-    categoria: "Crustáceos",
-    ajuste: "brightness(0.993) saturate(1.170)",
+      "Langostinos al ajillo con pimentón de la Vera y alioli sobre patata panadera",
+    categoria: "Para compartir",
     desplace: "sm:mt-28",
   },
   {
     id: 3,
-    nombre: "El Bronceado",
+    nombre: "Brownie de buey",
     descripcion:
-      "Salmón al horno con superficie caramelizada de azúcar moreno, acompañado de polvo de pistacho y un salteado de verduras frescas.",
-    imagen: plato3,
+      "Bizcocho al vino con carne de buey cocinada a baja temperatura y salsa de Oporto.",
+    imagen: carneSalsa,
     imagenAlt:
-      "Lomo de salmón al horno con costra de azúcar moreno sobre salteado de verduras",
-    categoria: "Pescados",
-    ajuste: "brightness(1.041) saturate(0.752)",
+      "Brownie de buey napado en salsa de Oporto, con cebolla crujiente y brotes, en plato de cerámica azul",
+    categoria: "Carnes",
     desplace: "",
   },
   {
     id: 4,
-    nombre: "Revuelto de langostino",
+    nombre: "Bacalao a la miel",
     descripcion:
-      "Revuelto cremoso de langostino de Sanlúcar con salsa de trufa y huevos de corral.",
-    imagen: plato4,
-    imagenAlt: "Revuelto cremoso de langostino de Sanlúcar con salsa de trufa",
-    categoria: "Crustáceos",
-    ajuste: "brightness(0.982) saturate(1.029)",
+      "Dados de bacalao en tempura de miel: dorados por fuera y, al cortarlos, en lascas jugosas por dentro.",
+    imagen: bacalao,
+    imagenAlt: "Dados de bacalao en tempura de miel sobre un trazo de salsa oscura",
+    categoria: "Pescados",
+    video: {
+      src: "/video/bacalao.mp4",
+      label: "Corte de un dado de bacalao a la miel: la tempura cruje y el bacalao se abre en lascas",
+    },
     desplace: "sm:mt-28",
   },
   {
     id: 5,
-    nombre: "Cochinillo confitado",
+    nombre: "Cheesecake casera",
     descripcion:
-      "Cochinillo confitado lentamente a baja temperatura, con salsa de manzana y gel de naranja, de textura crujiente y jugosa.",
-    imagen: plato6,
-    imagenAlt: "Cochinillo confitado con salsa de manzana y gel de naranja",
-    categoria: "Carnes",
-    ajuste: "brightness(0.945) saturate(1.137)",
+      "Tarta de queso casera de superficie tostada y centro cremoso, con frambuesas frescas y coulis de frutos rojos.",
+    imagen: cheesecake,
+    imagenAlt:
+      "Porción de tarta de queso casera con frambuesas y trazos de coulis de frutos rojos en plato blanco",
+    categoria: "Postres",
     desplace: "",
   },
   {
     id: 6,
-    nombre: "Cheesecake de frambuesa",
+    nombre: "Tiramisú casero",
     descripcion:
-      "Cheesecake suave y cremoso sobre base de galleta, coronado con coulis de frambuesa fresca que aporta un contraste ácido.",
-    imagen: plato17,
-    imagenAlt: "Porción de cheesecake sobre base de galleta con coulis de frambuesa",
+      "Hecho en casa y servido en vaso: capas de crema de mascarpone y bizcocho, terminado con cacao en polvo.",
+    imagen: tiramisu,
+    imagenAlt: "Dos vasos de tiramisú casero cubiertos de cacao en polvo",
     categoria: "Postres",
-    ajuste: "brightness(1.003) saturate(0.977)",
     desplace: "sm:mt-28",
   },
 ];
@@ -146,9 +146,9 @@ export default function Gallery() {
             </Reveal>
           </div>
 
-          {/* Dos columnas, no tres: las fotos nuevas aguantan verse grandes
-              y seis fotos grandes valen más que seis pequeñas. Sin
-              con su descripción bajo cada una. */}
+          {/* Dos columnas, no tres: seis fotos grandes valen más que seis
+              pequeñas. Formato vertical porque la sesión de la fotógrafa
+              es toda vertical: así no se recortan los platos. */}
           <div className="mt-16 grid grid-cols-1 items-start gap-x-12 gap-y-16 sm:mt-24 sm:grid-cols-2 sm:gap-y-24">
             {platos.map((plato, index) => (
               <Reveal
@@ -160,7 +160,7 @@ export default function Gallery() {
               >
                 <div
                   id={`galeria-${plato.id}`}
-                  className="shot relative aspect-[5/4] overflow-hidden bg-[#e4dcd1] sm:aspect-square"
+                  className="shot relative aspect-[4/5] overflow-hidden bg-[#e4dcd1]"
                 >
                   <div className="parallax absolute inset-x-0 -top-[6%] h-[112%]">
                     <Image
@@ -173,6 +173,13 @@ export default function Gallery() {
                       sizes="(max-width: 640px) 100vw, 50vw"
                       quality={85}
                     />
+                    {plato.video && (
+                      <VideoBucle
+                        src={plato.video.src}
+                        label={plato.video.label}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
                   </div>
                   <div
                     className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,46,61,0)_45%,rgba(13,46,61,0.55)_100%)] opacity-0 transition-opacity duration-500 ease-[var(--ease-suave)] group-hover:opacity-100"

@@ -6,6 +6,7 @@ import Carta from "./Carta/Carta";
 import Contact from "./Contacto/Contacto";
 import Footer from "./Footer/Footer";
 import Opiniones from "./Opiniones/Opiniones";
+import LaCasa from "./LaCasa/LaCasa";
 import BarraMovil from "./components/BarraMovil";
 
 export default function Home() {
@@ -21,6 +22,9 @@ export default function Home() {
             oscuro / claro la lleva el fondo de cada sección, no el orden. */}
         {/* <MenuDiario /> */}
         <Carta />
+        {/* La casa y Opiniones comparten fondo crema y se leen como una
+            sola banda: quién te recibe y, justo después, qué dicen de ellos. */}
+        <LaCasa />
         <Opiniones />
         <Contact />
       </main>
