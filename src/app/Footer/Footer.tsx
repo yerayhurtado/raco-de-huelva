@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Reveal from "../components/Reveal";
+import { WHATSAPP } from "../components/reserva";
 
 const navegacion = [
   { label: "Galería de platos", href: "#galeria" },
+  { label: "Menú de Navidad", href: "#navidad" },
   { label: "Carta completa", href: "#carta" },
   { label: "La casa", href: "#la-casa" },
   { label: "Opiniones", href: "#opiniones" },
   { label: "Contacto y reservas", href: "#contacto" },
 ];
 
-export default function Footer() {
+export default function Footer({ navidad = true }: { navidad?: boolean }) {
+  const enlaces = navidad ? navegacion : navegacion.filter((item) => item.href !== "#navidad");
   const currentYear = new Date().getFullYear();
 
   return (
@@ -23,22 +26,22 @@ export default function Footer() {
                 alt="Logo El Racó de Huelva"
                 width={62}
                 height={62}
-                className="h-15.5 w-15.5 object-contain"
+                className="h-16 w-16 object-contain"
               />
               <span className="mt-5 font-display text-pieza leading-[1.25] text-marino">
                 El Racó de Huelva
               </span>
-              <p className="mt-3.5 max-w-80 text-cuerpo leading-[1.7] text-tinta">
+              <p className="mt-4 max-w-80 text-cuerpo leading-[1.7] text-tinta">
                 Marisco fresco traído directamente desde Huelva y Sanlúcar, cocinado con
                 producto y sin atajos.
               </p>
-              <div className="mt-6.5 flex gap-3">
+              <div className="mt-6 flex gap-3">
                 <a
                   href="https://www.instagram.com/racodehuelva/"
                   aria-label="Síguenos en Instagram"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 w-11 items-center justify-center border border-bronce/45 text-marino transition-[background-color,color,border-color,transform] duration-[260ms] ease-[var(--ease-suave)] hover:-translate-y-0.5 hover:border-coral hover:bg-coral hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center border border-bronce/45 text-marino transition-[background-color,color,border-color] duration-[260ms] ease-[var(--ease-suave)] hover:border-coral hover:bg-coral hover:text-white"
                 >
                   <svg
                     className="h-4.5 w-4.5"
@@ -60,7 +63,7 @@ export default function Footer() {
                   aria-label="Síguenos en Facebook"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 w-11 items-center justify-center border border-bronce/45 text-marino transition-[background-color,color,border-color,transform] duration-[260ms] ease-[var(--ease-suave)] hover:-translate-y-0.5 hover:border-coral hover:bg-coral hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center border border-bronce/45 text-marino transition-[background-color,color,border-color] duration-[260ms] ease-[var(--ease-suave)] hover:border-coral hover:bg-coral hover:text-white"
                 >
                   <svg
                     className="h-4.5 w-4.5"
@@ -79,24 +82,24 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-micro font-semibold tracking-[0.26em] text-bronce uppercase">
+              <span className="text-micro font-semibold tracking-[0.2em] text-bronce uppercase">
                 Contacto
               </span>
               <a
                 href="tel:+34658890607"
-                className="mt-4 inline-flex min-h-11 items-center text-cuerpo text-marino tabular-nums transition-colors duration-[220ms] hover:text-coral"
+                className="mt-4 inline-flex py-1 text-cuerpo text-marino tabular-nums transition-colors duration-[220ms] hover:text-coral"
               >
                 658 89 06 07
               </a>
               <a
-                href="https://wa.me/34658890607?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20mesa%20en%20El%20Rac%C3%B3%20de%20Huelva."
+                href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-cuerpo text-tinta transition-colors duration-[220ms] hover:text-coral"
+                className="mt-2 inline-flex py-1 text-cuerpo text-tinta transition-colors duration-[220ms] hover:text-coral"
               >
                 WhatsApp
               </a>
-              <address className="mt-3.5 text-cuerpo leading-[1.75] text-tinta not-italic">
+              <address className="mt-3 text-cuerpo leading-[1.75] text-tinta not-italic">
                 Carrer Roger de Llúria, 7
                 <br />
                 08100 Mollet del Vallès
@@ -106,10 +109,10 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-micro font-semibold tracking-[0.26em] text-bronce uppercase">
+              <span className="text-micro font-semibold tracking-[0.2em] text-bronce uppercase">
                 Horario
               </span>
-              <div className="mt-5.5 flex flex-col gap-3 text-cuerpo leading-[1.6] text-tinta">
+              <div className="mt-4 flex flex-col gap-3 text-cuerpo leading-[1.6] text-tinta">
                 <span>
                   Miércoles a domingo
                   <br />
@@ -125,15 +128,15 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col">
-              <span className="text-micro font-semibold tracking-[0.26em] text-bronce uppercase">
+              <span className="text-micro font-semibold tracking-[0.2em] text-bronce uppercase">
                 Navegación
               </span>
-              <nav className="mt-5.5 flex flex-col gap-3.5" aria-label="Navegación del pie">
-                {navegacion.map((item) => (
+              <nav className="mt-4 flex flex-col gap-2" aria-label="Navegación del pie">
+                {enlaces.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-cuerpo text-tinta transition-colors duration-[220ms] hover:text-coral"
+                    className="inline-flex py-1 text-cuerpo text-tinta transition-colors duration-[220ms] hover:text-coral"
                   >
                     {item.label}
                   </a>
@@ -143,11 +146,11 @@ export default function Footer() {
           </div>
         </Reveal>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-bronce/35 py-6.5 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-bronce/35 py-6 sm:flex-row">
           <span className="text-nota text-tinta/80">
             © {currentYear} El Racó de Huelva. Todos los derechos reservados.
           </span>
-          <span className="text-mini tracking-[0.2em] text-bronce uppercase">
+          <span className="text-nota text-bronce">
             Mollet del Vallès · Barcelona
           </span>
         </div>

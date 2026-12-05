@@ -1,9 +1,11 @@
 import Image from "next/image";
 import heroBg from "../../../public/HeroBg.jpg";
-import { ArrowRight, ChevronDown, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import EstadoApertura from "../components/EstadoApertura";
+import AvisoNavidad from "../components/AvisoNavidad";
+import { BotonReservaHero } from "../components/BotonReserva";
 
-export default function Hero() {
+export default function Hero({ navidad = true }: { navidad?: boolean }) {
   return (
     <>
       {/* JSON-LD Schema para SEO */}
@@ -62,23 +64,24 @@ export default function Hero() {
           quality={85}
           sizes="100vw"
         />
-        <div className="absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(13,46,61,0.88)_0%,rgba(15,63,92,0.68)_42%,rgba(13,46,61,0.92)_100%)]" />
+        <div className="absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(13,46,61,0.8)_0%,rgba(15,63,92,0.5)_42%,rgba(13,46,61,0.88)_100%)]" />
 
         <div className="hero-out relative z-10 w-full max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center">
-            {/* Sin eyebrow: el titular se sostiene solo, y la localizacion
-                ya viaja en la linea de prueba de debajo. */}
-            {/* El nombre va dentro del h1, no encima: era el único sitio de
-                la página donde no aparecía en un encabezado, y para un
-                negocio local es la señal más fuerte que tiene. */}
+            {/* De temporada: desaparece sola después del 26/12. */}
+            {navidad && (
+              <div className="hero-in mb-8" style={{ "--d": "40ms" } as React.CSSProperties}>
+                <AvisoNavidad />
+              </div>
+            )}
+            {/* El nombre sigue dentro del h1 para buscadores y lectores de
+                pantalla, pero no se ve: la cabecera ya lo enseña al lado. */}
             <h1
               className="hero-in flex flex-col items-center"
               style={{ "--d": "80ms" } as React.CSSProperties}
             >
-              <span className="font-sans text-mini font-semibold tracking-[0.34em] text-arena uppercase">
-                El Racó de Huelva
-              </span>
-              <span className="mt-6 block max-w-[72rem] text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.08] text-arena-clara text-pretty">
+              <span className="sr-only">El Racó de Huelva: </span>
+              <span className="block max-w-[72rem] text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.08] text-arena-clara text-pretty">
                 Sabores del mar de Huelva
                 <span className="hidden sm:inline">
                   <br />
@@ -88,14 +91,8 @@ export default function Hero() {
               </span>
             </h1>
 
-            <span
-              className="hero-in mt-7 block h-px w-16 origin-center bg-arena sm:w-23"
-              style={{ "--d": "380ms" } as React.CSSProperties}
-              aria-hidden="true"
-            />
-
             <p
-              className="hero-in mx-auto mt-7 max-w-[38rem] text-guia leading-[1.75] text-crema/85 text-pretty sm:mt-8"
+              className="hero-in mx-auto mt-8 max-w-[38rem] text-guia leading-[1.75] text-crema/85 text-pretty sm:mt-8"
               style={{ "--d": "200ms" } as React.CSSProperties}
             >
               Marisco fresco traído directamente desde Huelva y Sanlúcar, tratado con
@@ -106,17 +103,11 @@ export default function Hero() {
               className="hero-in mt-10 flex w-full flex-col items-center gap-4 sm:mt-11 sm:w-auto sm:flex-row sm:gap-8"
               style={{ "--d": "320ms" } as React.CSSProperties}
             >
-              <a
-                href="tel:+34658890607"
-                aria-label="Llamar a El Racó de Huelva para reservar mesa"
-                className="flex h-14 w-full items-center justify-center bg-coral px-10 text-mini font-semibold tracking-[0.19em] text-white uppercase transition-[background-color,transform] duration-200 hover:bg-coral-fuerte active:scale-[0.975] sm:w-auto"
-              >
-                Reservar mesa
-              </a>
+              <BotonReservaHero />
               <a
                 href="#carta"
                 aria-label="Ver la carta completa"
-                className="group flex h-14 w-full items-center justify-center gap-2.5 border border-arena/45 px-8 text-mini tracking-[0.19em] text-arena uppercase transition-colors duration-200 hover:border-arena sm:w-auto sm:border-x-0 sm:border-t-0 sm:border-b sm:px-1"
+                className="group flex h-14 w-full items-center justify-center gap-2.5 border border-arena/45 px-8 text-cuerpo text-arena transition-colors duration-200 hover:border-arena sm:w-auto sm:border-x-0 sm:border-t-0 sm:border-b sm:px-1"
               >
                 Ver la carta
                 <ArrowRight
@@ -128,7 +119,7 @@ export default function Hero() {
             </div>
 
             <div
-              className="hero-in mt-11 flex flex-col items-center gap-3 text-mini tracking-[0.08em] text-crema/75 sm:mt-13 sm:flex-row sm:gap-5"
+              className="hero-in mt-11 flex flex-col items-center gap-3 text-nota text-crema/80 sm:mt-13 sm:flex-row sm:gap-5"
               style={{ "--d": "440ms" } as React.CSSProperties}
             >
               <span className="flex items-center gap-2">
@@ -141,16 +132,6 @@ export default function Hero() {
               <EstadoApertura />
             </div>
           </div>
-        </div>
-
-        <div
-          className="hero-in absolute inset-x-0 bottom-8 z-10 hidden flex-col items-center gap-2.5 sm:flex"
-          style={{ "--d": "640ms" } as React.CSSProperties}
-        >
-          <span className="text-micro tracking-[0.3em] text-arena/70 uppercase">
-            Descubre
-          </span>
-          <ChevronDown size={18} className="cue text-arena" aria-hidden="true" />
         </div>
       </section>
     </>

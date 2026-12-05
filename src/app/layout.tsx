@@ -54,7 +54,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${marcellus.variable} ${instrument.variable}`}>
+    <html lang="es" className={`${marcellus.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         {/* Marca que hay JS antes del primer pintado. Sin esto, si el script
             fallase, todo lo que entra al hacer scroll quedaria invisible. */}

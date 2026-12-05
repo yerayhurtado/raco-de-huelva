@@ -79,7 +79,7 @@ function calcular() {
  * restaurante. Se calcula en el cliente: la página es estática y una
  * respuesta cacheada mentiría a las pocas horas.
  */
-export default function EstadoApertura({ className = "" }: { className?: string }) {
+export function useEstadoApertura() {
   const [estado, setEstado] = useState<ReturnType<typeof calcular> | null>(null);
 
   useEffect(() => {
@@ -87,6 +87,22 @@ export default function EstadoApertura({ className = "" }: { className?: string 
     const id = window.setInterval(() => setEstado(calcular()), 60_000);
     return () => window.clearInterval(id);
   }, []);
+
+  return estado;
+}
+
+/**
+ * Si estamos cerrados, el teléfono no lo coge nadie: WhatsApp pasa a ser
+ * la vía principal. Mientras no se sabe (servidor, primer pintado), se
+ * asume abierto y manda la llamada, que es como estaba la web.
+ */
+export function useCerrado() {
+  const estado = useEstadoApertura();
+  return estado !== null && !estado.abierto;
+}
+
+export default function EstadoApertura({ className = "" }: { className?: string }) {
+  const estado = useEstadoApertura();
 
   // Hasta que monta no se pinta nada: evita un desajuste de hidratación
   // y evita afirmar un horario con la hora del servidor.

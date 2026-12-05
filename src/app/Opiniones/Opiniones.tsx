@@ -8,7 +8,7 @@ const resenas = [
   {
     nombre: "Yeray Hurtado",
     iniciales: "YH",
-    meta: "Hace 4 meses",
+    meta: "Mayo 2026 · Google",
     ticket: "Ticket 10-20 €",
     texto:
       "Todo delicioso. La ensaladilla con langostino de Sanlúcar y huevo frito fue un comienzo perfecto. El solomillo con salsa de oporto, tierno y sabroso. Y la tarta de queso de pantera rosa, original y riquísima. Atención excelente. ¡Volveremos!",
@@ -16,7 +16,7 @@ const resenas = [
   {
     nombre: "ELM",
     iniciales: "ELM",
-    meta: "Hace 2 meses · Local Guide, 305 reseñas",
+    meta: "Julio 2026 · Google, Local Guide, 305 reseñas",
     ticket: "Menú del día 17 €",
     texto:
       "No puedes pasar por Mollet y perderte este lugar. Comida espectacular y la mejor relación precio/calidad que recuerdo. Platos cuidados y sabores reales. Recomendable el arroz con bogavante. El trato de Pedro, el dueño, muy cercano, y la comida de Angie para recordarla durante mucho tiempo.",
@@ -24,7 +24,7 @@ const resenas = [
   {
     nombre: "Marta Molero Codina",
     iniciales: "MM",
-    meta: "Hace 2 meses · Local Guide, 100 reseñas",
+    meta: "Julio 2026 · Google, Local Guide, 100 reseñas",
     ticket: "Ticket 20-30 €",
     texto:
       "Comida muy elaborada, casera y con mucho mimo. El dueño es espectacular desde el inicio hasta el final, se preocupa por todo. Pone especial atención a cualquier detalle, nos aconsejó muy bien. 100% recomendable.",
@@ -32,7 +32,7 @@ const resenas = [
   {
     nombre: "Sara Martínez Palmieri",
     iniciales: "SM",
-    meta: "Hace 1 mes · Local Guide, 416 reseñas",
+    meta: "Agosto 2026 · Google, Local Guide, 416 reseñas",
     ticket: "Ticket 50-60 €",
     texto:
       "Muy buena experiencia. Decoración y ambiente agradable, servicio muy amable y eficiente, y buena calidad en sus platos. Las croquetas de secreto ibérico con salsa de miel, un poema. Las tartas de queso deliciosas, la tradicional y la de chocolate con sal y aceite de oliva. Lo recomiendo.",
@@ -40,7 +40,7 @@ const resenas = [
   {
     nombre: "Josep Franco Martínez",
     iniciales: "JF",
-    meta: "Hace 3 meses",
+    meta: "Junio 2026 · Google",
     ticket: "Ticket 40-50 €",
     texto:
       "Acabamos de comer hoy en El Racó de Huelva y ha sido una experiencia fantástica. Comida auténtica, sabrosa y con productos de primera. El trato, muy cercano y amable. Un sitio que nunca falla. Destacar que tienen comida sin gluten.",
@@ -104,7 +104,7 @@ export default function Opiniones() {
                 ))}
                 <Star size={15} className="text-bronce/45" />
               </span>
-              <span className="text-mini tracking-[0.09em] text-tinta/75">
+              <span className="text-nota text-tinta/75">
                 valoración media en Google
               </span>
             </div>
@@ -141,10 +141,9 @@ export default function Opiniones() {
                 {resena.texto}
               </p>
 
-              <span className="mt-6 flex flex-wrap gap-x-3 gap-y-1 border-t border-bronce/25 pt-4 text-micro font-semibold tracking-[0.22em] text-bronce uppercase">
-                <span>{resena.ticket}</span>
-                <span aria-hidden="true">·</span>
-                <span className="normal-case tracking-[0.06em] text-tinta/65">
+              <span className="mt-6 flex flex-col gap-1 border-t border-bronce/25 pt-4 text-nota text-tinta/75">
+                <span className="text-bronce">{resena.ticket}</span>
+                <span>
                   {resena.meta}
                 </span>
               </span>
@@ -169,11 +168,11 @@ export default function Opiniones() {
               onClick={() => setVideoActivo(true)}
               className="group flex w-full cursor-pointer items-center gap-6 border border-bronce/30 bg-white/55 p-7 text-left transition-colors duration-300 hover:border-bronce/55 sm:gap-9 sm:p-11"
             >
-              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-bronce/12 transition-[background-color,transform] duration-300 ease-[var(--ease-suave)] group-hover:scale-105 group-hover:bg-coral sm:h-17 sm:w-17">
+              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-bronce/12 transition-colors duration-300 ease-[var(--ease-suave)] group-hover:bg-bronce/25 sm:h-17 sm:w-17">
                 <Play size={22} className="ml-0.5 fill-marino text-marino" aria-hidden="true" />
               </span>
               <span className="flex flex-1 flex-col gap-2">
-                <span className="text-micro font-semibold tracking-[0.28em] text-bronce uppercase">
+                <span className="text-micro font-semibold tracking-[0.2em] text-bronce uppercase">
                   Reseña en vídeo
                 </span>
                 <span className="font-display text-plato leading-[1.25] text-marino">
@@ -183,25 +182,6 @@ export default function Opiniones() {
             </button>
           )}
         </Reveal>
-
-        <div className="mt-22 flex flex-col items-center gap-6.5">
-          <Reveal
-            variant="rule-draw"
-            as="span"
-            className="block h-px w-16 origin-center bg-bronce/60"
-          >
-            {null}
-          </Reveal>
-          <Reveal delay={80} className="w-full sm:w-auto">
-            <a
-              href="tel:+34658890607"
-              aria-label="Llamar a El Racó de Huelva para reservar mesa"
-              className="flex h-14 w-full items-center justify-center bg-coral px-10 text-mini font-semibold tracking-[0.19em] text-white uppercase transition-[background-color,transform] duration-200 hover:bg-coral-fuerte active:scale-[0.975] sm:w-auto"
-            >
-              Reservar mesa
-            </a>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

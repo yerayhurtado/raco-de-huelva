@@ -275,7 +275,11 @@ const slug = (value: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-");
 
-export default function Carta() {
+/**
+ * `oscura`: con menú de Navidad delante la carta va en crema; sin él, en
+ * azul, para que las secciones sigan alternando.
+ */
+export default function Carta({ oscura = false }: { oscura?: boolean }) {
   const categories = useMemo(() => Object.keys(menuItems) as MenuCategory[], []);
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("Para compartir");
   // Alternar el nombre de la animacion es lo que la reinicia al cambiar de
@@ -311,20 +315,20 @@ export default function Carta() {
   return (
     <section
       id="carta"
-      className="bg-marino-oscuro px-5 py-24 sm:px-6 sm:py-32 lg:px-28"
+      className={`${oscura ? "tono-oscuro" : "tono-claro"} bg-(--tono-fondo) px-5 py-24 sm:px-6 sm:py-32 lg:px-28`}
       aria-label="Carta completa - El Racó de Huelva"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center text-center">
 
           <Reveal>
-            <h2 className="text-[clamp(2.25rem,5.5vw,3.875rem)] leading-[1.1] text-arena-clara">
+            <h2 className="text-[clamp(2.25rem,5.5vw,3.875rem)] leading-[1.1] text-(--tono-titulo)">
               La carta
             </h2>
           </Reveal>
 
           <Reveal delay={90} className="mt-6">
-            <p className="mx-auto max-w-[36rem] text-guia leading-[1.75] text-crema/80 text-pretty">
+            <p className="mx-auto max-w-[36rem] text-guia leading-[1.75] text-(--tono-texto) text-pretty">
               Producto fresco de temporada. La disponibilidad varía según la captura del día.
             </p>
           </Reveal>
@@ -334,7 +338,7 @@ export default function Carta() {
           <div
             role="tablist"
             aria-label="Categorías de la carta"
-            className="no-scrollbar flex snap-x snap-proximity gap-x-8 overflow-x-auto border-b border-arena/25 md:flex-wrap md:justify-center md:gap-x-10 md:overflow-visible"
+            className="no-scrollbar flex snap-x snap-proximity gap-x-8 overflow-x-auto border-b border-(--tono-linea)/25 md:flex-wrap md:justify-center md:gap-x-10 md:overflow-visible"
           >
             {categories.map((category, index) => {
               const selected = category === activeCategory;
@@ -352,9 +356,7 @@ export default function Carta() {
                   aria-controls={`panel-${slug(category)}`}
                   onClick={() => selectCategory(category)}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
-                  className={`tab relative flex-none snap-start cursor-pointer px-0.5 py-4 md:py-3 text-mini font-semibold tracking-[0.2em] whitespace-nowrap uppercase transition-colors duration-[240ms] ${
-                    selected ? "text-coral-claro" : "text-crema/70 hover:text-coral-claro"
-                  }`}
+                  className={`tab relative flex-none snap-start cursor-pointer px-0.5 py-4 md:py-3 text-cuerpo whitespace-nowrap transition-colors duration-[240ms] ${ selected ? "text-(--tono-acento)" : "text-(--tono-texto) hover:text-(--tono-acento)" }`}
                 >
                   {category}
                 </button>
@@ -377,7 +379,7 @@ export default function Carta() {
               className="dish-in mb-8 break-inside-avoid"
               style={{ "--dish-delay": "0ms" } as React.CSSProperties}
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-marino">
+              <div className="relative aspect-[4/3] overflow-hidden bg-(--tono-marco)">
                 <Image
                   src={bodega}
                   alt="Botellas de vino abiertas en el enfriador de la sala, entre ellas un Teófilo Reyes"
@@ -387,7 +389,7 @@ export default function Carta() {
                   sizes="(max-width: 768px) 100vw, 34rem"
                 />
               </div>
-              <figcaption className="mt-4 text-micro font-semibold tracking-[0.26em] text-arena uppercase">
+              <figcaption className="mt-4 text-micro font-semibold tracking-[0.2em] text-(--tono-etiqueta) uppercase">
                 Abiertos y a temperatura de servicio
               </figcaption>
             </figure>
@@ -397,17 +399,17 @@ export default function Carta() {
               // La clave incluye la pasada para que el cambio de pestaña
               // remonte las filas y la entrada escalonada se reproduzca.
               key={`${pass}-${item.nombre}`}
-              className="dish-in flex break-inside-avoid flex-col border-b border-arena/20 pt-5.5 pb-6"
+              className="dish-in flex break-inside-avoid flex-col border-b border-(--tono-linea)/20 pt-6 pb-6"
               style={{ "--dish-delay": `${Math.min(index * 55, 620)}ms` } as React.CSSProperties}
             >
               <div className="flex items-baseline">
-                <h3 className="text-plato leading-[1.3] text-arena-clara">{item.nombre}</h3>
+                <h3 className="text-plato leading-[1.3] text-(--tono-titulo)">{item.nombre}</h3>
                 <span className="leader" aria-hidden="true" />
-                <span className="font-display text-precio whitespace-nowrap text-arena-clara tabular-nums">
+                <span className="font-display text-precio whitespace-nowrap text-(--tono-titulo) tabular-nums">
                   {item.precio}
                 </span>
               </div>
-              <p className="mt-2.5 max-w-[92%] text-nota leading-[1.66] text-crema/75 text-pretty">
+              <p className="mt-2.5 max-w-[92%] text-nota leading-[1.66] text-(--tono-texto) text-pretty">
                 {item.descripcion}
               </p>
             </article>
@@ -415,42 +417,23 @@ export default function Carta() {
         </div>
 
         <Reveal delay={80} className="mt-19">
-          <div className="flex flex-col gap-6 border-y border-arena/35 py-8 sm:flex-row sm:gap-10">
-            <span className="flex-none pt-1 text-micro font-semibold tracking-[0.26em] text-arena uppercase">
+          <div className="flex flex-col gap-6 border-y border-(--tono-linea)/30 py-8 sm:flex-row sm:gap-10">
+            <span className="flex-none pt-1 text-micro font-semibold tracking-[0.2em] text-(--tono-etiqueta) uppercase">
               Antes de pedir
             </span>
             <div className="flex flex-col gap-2.5">
-              <p className="max-w-[49rem] text-cuerpo leading-[1.7] text-crema/85">
+              <p className="max-w-[49rem] text-cuerpo leading-[1.7] text-(--tono-texto)">
                 Todo el producto es fresco y de temporada, así que la disponibilidad cambia
                 con la lonja. Si vienes por un plato concreto, llámanos antes y te lo
                 reservamos.
               </p>
-              <p className="max-w-[49rem] text-nota leading-[1.7] text-crema/65">
+              <p className="max-w-[49rem] text-nota leading-[1.7] text-(--tono-texto-suave)">
                 Tenemos carta de alérgenos: pídesela al camarero. Si tienes alguna alergia o
                 intolerancia, dínoslo al sentarte.
               </p>
             </div>
           </div>
         </Reveal>
-
-        <div className="mt-19 flex flex-col items-center gap-6.5">
-          <Reveal
-            variant="rule-draw"
-            as="span"
-            className="block h-px w-16 origin-center bg-arena/70"
-          >
-            {null}
-          </Reveal>
-          <Reveal delay={80} className="w-full sm:w-auto">
-            <a
-              href="tel:+34658890607"
-              aria-label="Llamar a El Racó de Huelva para reservar mesa"
-              className="flex h-14 w-full items-center justify-center bg-coral px-10 text-mini font-semibold tracking-[0.19em] text-white uppercase transition-[background-color,transform] duration-200 hover:bg-coral-fuerte active:scale-[0.975] sm:w-auto"
-            >
-              Reservar mesa
-            </a>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

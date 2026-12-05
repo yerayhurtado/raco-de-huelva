@@ -33,37 +33,12 @@ export default function Mapa() {
   }
 
   return (
-    <div className="relative flex h-full min-h-125 flex-col justify-end overflow-hidden border-t border-arena/30 bg-marino/70 p-9 sm:p-11">
-      <svg
-        viewBox="0 0 640 640"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full opacity-45"
-        aria-hidden="true"
-      >
-        <g stroke="#D4AF8A" strokeWidth="1" fill="none" opacity="0.5">
-          <path d="M-40 150 L680 108" />
-          <path d="M-40 320 L680 296" />
-          <path d="M-40 470 L680 500" />
-          <path d="M120 -40 L96 680" />
-          <path d="M300 -40 L318 680" />
-          <path d="M486 -40 L462 680" />
-        </g>
-        <g stroke="#D4AF8A" strokeWidth="0.6" fill="none" opacity="0.28">
-          <path d="M-40 60 L680 34" />
-          <path d="M-40 232 L680 205" />
-          <path d="M-40 395 L680 400" />
-          <path d="M-40 560 L680 592" />
-          <path d="M210 -40 L200 680" />
-          <path d="M392 -40 L398 680" />
-          <path d="M570 -40 L556 680" />
-        </g>
-        <rect x="304" y="286" width="34" height="30" fill="#F98661" opacity="0.5" />
-      </svg>
+    <div className="relative flex h-full min-h-100 flex-col justify-center overflow-hidden border-t border-arena/30 bg-marino/70 p-8 sm:p-12">
 
-      <div className="relative flex flex-col">
+      <div className="flex flex-col">
         <span className="flex items-center gap-2.5">
           <MapPin size={17} className="text-coral-claro" aria-hidden="true" />
-          <span className="text-micro font-semibold tracking-[0.28em] text-arena uppercase">
+          <span className="text-micro font-semibold tracking-[0.2em] text-arena uppercase">
             Cómo llegar
           </span>
         </span>
@@ -71,11 +46,11 @@ export default function Mapa() {
           A dos minutos a pie de la estación de Mollet-Sant Fost
         </p>
 
-        <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
           <button
             type="button"
             onClick={() => setCargado(true)}
-            className="flex h-12 cursor-pointer items-center justify-center border border-arena/45 px-6 text-mini font-semibold tracking-[0.19em] text-arena uppercase transition-[border-color,color] duration-200 hover:border-arena hover:text-arena-clara active:scale-[0.975]"
+            className="flex h-12 cursor-pointer items-center justify-center border border-arena/45 px-6 text-cuerpo font-medium text-arena transition-[border-color,color] duration-200 hover:border-arena hover:text-arena-clara active:scale-[0.975]"
           >
             Ver el mapa aquí
           </button>
@@ -83,7 +58,7 @@ export default function Mapa() {
             href={ENLACE}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-12 items-center gap-2.5 text-mini font-semibold tracking-[0.19em] text-arena uppercase transition-colors duration-200 hover:text-arena-clara"
+            className="group flex h-12 items-center gap-2.5 text-cuerpo font-medium text-arena transition-colors duration-200 hover:text-arena-clara"
           >
             Abrir en Google Maps
             <ArrowRight

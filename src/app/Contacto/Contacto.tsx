@@ -1,14 +1,9 @@
-import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
 import Reveal from "../components/Reveal";
 import EstadoApertura from "../components/EstadoApertura";
 import Mapa from "../components/Mapa";
-
-const pasos = [
-  "Llama o escribe al 658 89 06 07",
-  "Dinos fecha, hora y comensales",
-  "Confirma tus datos de contacto",
-  "Tu mesa queda reservada",
-];
+import { AccionesContacto } from "../components/BotonReserva";
+import { IconoWhatsApp, WHATSAPP } from "../components/reserva";
 
 const horario = [
   { dias: "Miércoles a domingo", horas: "13:00 – 16:00", cerrado: false },
@@ -16,15 +11,7 @@ const horario = [
   { dias: "Lunes y martes", horas: "Cerrado", cerrado: true },
 ];
 
-// El telefono es la via principal, pero en escritorio un tel: no lleva
-// a ninguna parte: WhatsApp cubre ese hueco sin competir con la llamada.
-const WHATSAPP = "https://wa.me/34658890607?text=Hola%2C%20me%20gustar%C3%ADa%20reservar%20mesa%20en%20El%20Rac%C3%B3%20de%20Huelva.";
 
-function IconoWhatsApp() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24zm-2.6 4.1c-.15 0-.4.06-.6.28-.21.22-.8.78-.8 1.9s.82 2.2.94 2.36c.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.04.15 1.43.09.43-.07 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.05-.09-.2-.15-.42-.26-.22-.11-1.34-.66-1.54-.73-.21-.08-.36-.12-.5.11-.16.22-.58.73-.71.88-.13.15-.26.17-.48.06-.22-.11-.94-.35-1.79-1.11-.66-.59-1.11-1.32-1.24-1.54-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.21-.68-1.65-.18-.44-.36-.38-.5-.38l-.43-.01z"/></svg>
-  );
-}
 
 export default function Contact() {
   return (
@@ -105,7 +92,7 @@ export default function Contact() {
               >
                 <span className="flex items-center gap-3">
                   <Phone size={17} className="text-arena" aria-hidden="true" />
-                  <span className="text-micro font-semibold tracking-[0.28em] text-arena uppercase">
+                  <span className="text-micro font-semibold tracking-[0.2em] text-arena uppercase">
                     Reservas
                   </span>
                 </span>
@@ -115,7 +102,7 @@ export default function Contact() {
                 >
                   658 89 06 07
                 </a>
-                <p className="mt-4.5 text-nota leading-[1.7] text-crema/70">
+                <p className="mt-4 text-nota leading-[1.7] text-crema/70">
                   Atendemos de miércoles a domingo en horario de servicio. Para grupos de
                   más de ocho personas, llámanos con antelación.
                 </p>
@@ -123,7 +110,7 @@ export default function Contact() {
                   href={WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 flex h-12 w-fit items-center gap-2.5 border border-arena/45 px-5 text-mini font-semibold tracking-[0.19em] text-arena uppercase transition-[border-color,color] duration-200 hover:border-arena hover:text-arena-clara"
+                  className="mt-6 flex h-12 w-fit items-center gap-2.5 border border-arena/45 px-5 text-cuerpo font-medium text-arena transition-[border-color,color] duration-200 hover:border-arena hover:text-arena-clara"
                 >
                   <IconoWhatsApp />
                   Escribir por WhatsApp
@@ -137,11 +124,11 @@ export default function Contact() {
               >
                 <span className="flex items-center gap-3">
                   <MapPin size={17} className="text-arena" aria-hidden="true" />
-                  <span className="text-micro font-semibold tracking-[0.28em] text-arena uppercase">
+                  <span className="text-micro font-semibold tracking-[0.2em] text-arena uppercase">
                     Dónde estamos
                   </span>
                 </span>
-                <address className="mt-4.5 font-display text-plato leading-[1.55] text-arena-clara not-italic">
+                <address className="mt-4 font-display text-plato leading-[1.55] text-arena-clara not-italic">
                   Carrer Roger de Llúria, 7
                   <br />
                   08100 Mollet del Vallès, Barcelona
@@ -155,7 +142,7 @@ export default function Contact() {
               >
                 <span className="flex items-center gap-3">
                   <Clock size={17} className="text-arena" aria-hidden="true" />
-                  <span className="text-micro font-semibold tracking-[0.28em] text-arena uppercase">
+                  <span className="text-micro font-semibold tracking-[0.2em] text-arena uppercase">
                     Horario
                   </span>
                 </span>
@@ -164,7 +151,7 @@ export default function Contact() {
                   {horario.map((fila, index) => (
                     <div
                       key={fila.dias}
-                      className={`flex items-baseline justify-between gap-5 py-3.5 ${
+                      className={`flex items-baseline justify-between gap-5 py-4 ${
                         index < horario.length - 1 ? "border-b border-arena/18" : ""
                       }`}
                     >
@@ -187,60 +174,8 @@ export default function Contact() {
             </Reveal>
           </div>
 
-          <Reveal delay={540} className="mt-22">
-            <span className="text-micro font-semibold tracking-[0.28em] text-arena uppercase">
-              Cómo reservar
-            </span>
-            <ol className="mt-7 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-              {pasos.map((paso, index) => (
-                <li
-                  key={paso}
-                  className="flex flex-col gap-3.5 border-t border-arena/40 pt-6"
-                >
-                  <span className="font-display text-3xl leading-none text-coral-claro">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-cuerpo leading-[1.65] text-crema/85">{paso}</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-
-          {/* Las otras tres secciones cierran con el filete antes de la
-              llamada a la acción; contacto no lo hacía y la costura con
-              el pie quedaba distinta a las demás. */}
-          <div className="mt-19 flex justify-center">
-            <Reveal
-              variant="rule-draw"
-              as="span"
-              className="block h-px w-16 origin-center bg-arena/70"
-            >
-              {null}
-            </Reveal>
-          </div>
-
-          <Reveal
-            delay={620}
-            className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
-          >
-            <a
-              href="tel:+34658890607"
-              aria-label="Llamar ahora a El Racó de Huelva"
-              className="flex h-15 w-full items-center justify-center gap-3 bg-coral px-12 text-mini font-semibold tracking-[0.19em] text-white uppercase transition-[background-color,transform] duration-200 hover:bg-coral-fuerte active:scale-[0.975] sm:w-auto"
-            >
-              <Phone size={16} aria-hidden="true" />
-              Llamar ahora
-              <ArrowRight size={16} aria-hidden="true" className="hidden sm:block" />
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-15 w-full items-center justify-center gap-3 border border-arena/45 px-10 text-mini font-semibold tracking-[0.19em] text-arena uppercase transition-[border-color,color,transform] duration-200 hover:border-arena hover:text-arena-clara active:scale-[0.975] sm:w-auto"
-            >
-              <IconoWhatsApp />
-              WhatsApp
-            </a>
+          <Reveal delay={620} className="mt-20">
+            <AccionesContacto />
           </Reveal>
         </div>
       </section>

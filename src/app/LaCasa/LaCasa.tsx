@@ -20,14 +20,15 @@ const detalles = [
   },
 ];
 
-export default function LaCasa() {
+/** `oscura`: azul entre dos secciones claras, crema entre dos azules. */
+export default function LaCasa({ oscura = true }: { oscura?: boolean }) {
   return (
     <section
       id="la-casa"
-      className="bg-crema px-5 pt-24 sm:px-6 sm:pt-32 lg:px-28"
-      // Crema y pegada a Opiniones: forman una sola banda clara entre la
-      // carta y el contacto, así el ritmo oscuro / claro no se rompe. Las
-      // reseñas que vienen justo después nombran a Pedro y a Angie.
+      className={`${oscura ? "tono-oscuro" : "tono-claro"} bg-(--tono-fondo) px-5 py-24 sm:px-6 sm:py-32 lg:px-28`}
+      // Azul entre la carta y las opiniones, que son claras: las secciones
+      // alternan blanco / azul. Las reseñas que vienen justo después
+      // nombran a Pedro y a Angie.
       aria-label="La casa - Quién está detrás de El Racó de Huelva"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-20">
@@ -35,7 +36,7 @@ export default function LaCasa() {
             confianza da antes de llamar a reservar. */}
         <Reveal as="article" variant="reveal-frame" className="lg:col-span-5">
           <figure>
-            <div className="shot relative aspect-[4/5] overflow-hidden bg-[#e4dcd1]">
+            <div className="shot relative aspect-[4/5] overflow-hidden bg-(--tono-marco)">
               <Image
                 src={sala}
                 alt={`Pedro, maître de El Racó de Huelva, en la sala, sonriendo con dos platos en las manos`}
@@ -46,7 +47,7 @@ export default function LaCasa() {
                 quality={85}
               />
             </div>
-            <figcaption className="pie mt-5 text-micro font-semibold tracking-[0.28em] text-bronce uppercase">
+            <figcaption className="pie mt-5 text-micro font-semibold tracking-[0.2em] text-(--tono-etiqueta) uppercase">
               Pedro, maître de sala
             </figcaption>
           </figure>
@@ -54,17 +55,17 @@ export default function LaCasa() {
 
         <div className="lg:col-span-7">
           <Reveal>
-            <span className="text-micro font-semibold tracking-[0.28em] text-bronce uppercase">
+            <span className="text-micro font-semibold tracking-[0.2em] text-(--tono-etiqueta) uppercase">
               La casa
             </span>
           </Reveal>
           <Reveal delay={60}>
-            <h2 className="mt-5 text-[clamp(2.25rem,5.5vw,3.875rem)] leading-[1.05] text-marino">
+            <h2 className="mt-5 text-[clamp(2.25rem,5.5vw,3.875rem)] leading-[1.05] text-(--tono-titulo)">
               Quién te recibe
             </h2>
           </Reveal>
           <Reveal delay={120}>
-            <p className="mt-7 max-w-[36rem] text-guia leading-[1.75] text-tinta text-pretty">
+            <p className="mt-7 max-w-[36rem] text-guia leading-[1.75] text-(--tono-texto) text-pretty">
               En sala está siempre Pedro, nuestro maître, y en cocina, Ángeles. Él te
               recibe y te aconseja; ella firma cada plato de la carta.
             </p>
@@ -76,7 +77,7 @@ export default function LaCasa() {
                 variant="reveal-frame"
                 delay={240 + index * 90}
               >
-                <div className="shot relative aspect-[4/5] overflow-hidden bg-[#e4dcd1]">
+                <div className="shot relative aspect-[4/5] overflow-hidden bg-(--tono-marco)">
                   <Image
                     src={detalle.imagen}
                     alt={detalle.alt}
@@ -89,7 +90,7 @@ export default function LaCasa() {
               </Reveal>
             ))}
             <Reveal variant="reveal-frame" delay={420}>
-              <div className="shot relative aspect-[4/5] overflow-hidden bg-[#e4dcd1]">
+              <div className="shot relative aspect-[4/5] overflow-hidden bg-(--tono-marco)">
                 <Image
                   src={letrero}
                   alt=""
@@ -108,7 +109,6 @@ export default function LaCasa() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-24 h-px max-w-6xl bg-bronce/25 sm:mt-32" aria-hidden="true" />
     </section>
   );
 }

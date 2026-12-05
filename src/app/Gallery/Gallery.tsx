@@ -5,7 +5,7 @@ import plato1 from "../../../public/Plato1IA.jpeg";
 import langostinosPapas from "../../../public/platos/langostinos-papas.jpg";
 import carneSalsa from "../../../public/platos/carne-salsa.jpg";
 import bacalao from "../../../public/video/bacalao.jpg";
-import cheesecake from "../../../public/Plato17IA.jpeg";
+import cheesecake from "../../../public/Plato18.jpeg";
 import tiramisu from "../../../public/platos/tiramisu.jpg";
 
 type Plato = {
@@ -21,6 +21,13 @@ type Plato = {
    * fotógrafa ya vienen con el color bien y no llevan ajuste.
    */
   ajuste?: string;
+  /**
+   * Punto de la foto que queda en el centro del marco vertical. Hace falta
+   * en las fotos apaisadas, que el marco 4:5 recorta mucho por los lados.
+   */
+  encuadre?: string;
+  /** Proporción del marco. Por defecto vertical, como la sesión de fotos. */
+  formato?: string;
   /** Clip mudo que sustituye a la foto mientras la tarjeta está en pantalla. */
   video?: { src: string; label: string };
   desplace: string;
@@ -79,10 +86,13 @@ const platos: Plato[] = [
     id: 5,
     nombre: "Cheesecake casera",
     descripcion:
-      "Tarta de queso casera de superficie tostada y centro cremoso, con frambuesas frescas y coulis de frutos rojos.",
+      "Tarta de queso y chocolate hecha en casa, cremosa por dentro, servida con un bombón de chocolate y un velo de cacao.",
     imagen: cheesecake,
     imagenAlt:
-      "Porción de tarta de queso casera con frambuesas y trazos de coulis de frutos rojos en plato blanco",
+      "Porción de cheesecake de chocolate junto a un bombón, sobre plato blanco espolvoreado de cacao",
+    // Foto apaisada (1600×720): en el marco vertical solo cabía el bombón.
+    formato: "aspect-[4/3]",
+    encuadre: "42% 50%",
     categoria: "Postres",
     desplace: "",
   },
@@ -141,7 +151,7 @@ export default function Gallery() {
             <Reveal delay={90}>
               <p className="max-w-[27rem] text-guia leading-[1.75] text-tinta text-pretty lg:text-right">
                 Una selección de lo que sale cada día de nuestra cocina, elaborada con
-                producto fresco de Huelva y Sanlúcar.
+                producto fresco de Huelva y Sanlúcar. Pregunta por la sugerencia del día.
               </p>
             </Reveal>
           </div>
@@ -160,7 +170,7 @@ export default function Gallery() {
               >
                 <div
                   id={`galeria-${plato.id}`}
-                  className="shot relative aspect-[4/5] overflow-hidden bg-[#e4dcd1]"
+                  className={`shot relative ${plato.formato ?? "aspect-[4/5]"} overflow-hidden bg-[#e4dcd1]`}
                 >
                   <div className="parallax absolute inset-x-0 -top-[6%] h-[112%]">
                     <Image
@@ -168,7 +178,7 @@ export default function Gallery() {
                       alt={plato.imagenAlt}
                       fill
                       placeholder="blur"
-                      style={{ filter: plato.ajuste }}
+                      style={{ filter: plato.ajuste, objectPosition: plato.encuadre }}
                       className="object-cover transition-transform duration-[760ms] ease-[var(--ease-suave)] group-hover:scale-[1.045]"
                       sizes="(max-width: 640px) 100vw, 50vw"
                       quality={85}
@@ -191,46 +201,18 @@ export default function Gallery() {
                     lee como un solo gesto en tres tiempos, no como tres
                     cosas apareciendo a la vez. */}
                 <div className="pie flex flex-col">
-                  <span className="mt-7 text-micro font-semibold tracking-[0.28em] text-bronce uppercase">
+                  <span className="mt-7 text-micro font-semibold tracking-[0.2em] text-bronce uppercase">
                     {plato.categoria}
                   </span>
                   <h3 className="mt-3 text-plato leading-[1.25] text-marino transition-colors duration-[260ms] group-hover:text-coral sm:text-[1.75rem]">
                     {plato.nombre}
                   </h3>
-                  <span
-                    className="mt-4 block h-px w-11 bg-bronce/40 transition-[width,background-color] duration-500 ease-[var(--ease-suave)] group-hover:w-20 group-hover:bg-bronce"
-                    aria-hidden="true"
-                  />
                   <p className="mt-4 max-w-[34rem] text-cuerpo leading-[1.7] text-tinta text-pretty">
                     {plato.descripcion}
                   </p>
                 </div>
               </Reveal>
             ))}
-          </div>
-
-          <div className="mt-24 flex flex-col items-center gap-6.5 sm:mt-32">
-            <Reveal
-              variant="rule-draw"
-              as="span"
-              className="block h-px w-16 origin-center bg-bronce/60"
-            >
-              {null}
-            </Reveal>
-            <Reveal delay={80}>
-              <p className="text-center text-cuerpo text-tinta">
-                Pregunta por la sugerencia del día.
-              </p>
-            </Reveal>
-            <Reveal delay={160} className="w-full sm:w-auto">
-              <a
-                href="tel:+34658890607"
-                aria-label="Llamar a El Racó de Huelva para consultar disponibilidad"
-                className="flex h-14 w-full items-center justify-center bg-coral px-10 text-mini font-semibold tracking-[0.19em] text-white uppercase transition-[background-color,transform] duration-200 hover:bg-coral-fuerte active:scale-[0.975] sm:w-auto"
-              >
-                Consultar disponibilidad
-              </a>
-            </Reveal>
           </div>
         </div>
       </section>

@@ -45,6 +45,32 @@
   --ease-firme: cubic-bezier(0.77, 0, 0.175, 1);  /* movimiento en pantalla */
 }
 
+/* Tono de sección. La carta y La casa cambian de fondo según haya o no
+   menú de Navidad delante, para que las secciones sigan alternando
+   blanco / azul. Usan estos papeles en vez de colores fijos; los pares
+   son los mismos que ya se usaban a mano en cada fondo. */
+.tono-claro {
+  --tono-fondo: var(--color-crema);
+  --tono-titulo: var(--color-marino);
+  --tono-texto: var(--color-tinta);
+  --tono-texto-suave: color-mix(in srgb, var(--color-tinta) 80%, transparent);
+  --tono-etiqueta: var(--color-bronce);
+  --tono-linea: var(--color-bronce);
+  --tono-acento: var(--color-coral);
+  --tono-marco: #e4dcd1;
+}
+
+.tono-oscuro {
+  --tono-fondo: var(--color-marino-oscuro);
+  --tono-titulo: var(--color-arena-clara);
+  --tono-texto: color-mix(in srgb, var(--color-crema) 82%, transparent);
+  --tono-texto-suave: color-mix(in srgb, var(--color-crema) 65%, transparent);
+  --tono-etiqueta: var(--color-arena);
+  --tono-linea: var(--color-arena);
+  --tono-acento: var(--color-coral-claro);
+  --tono-marco: var(--color-marino);
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
